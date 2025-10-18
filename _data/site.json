@@ -1,0 +1,9 @@
+{
+    "title": "photo by nanjun",
+    "nav": [
+    { "name": "Home", "url": "/" },
+    { "name": "Portraits", "url": "/streetportraits/"}, 
+    { "name": "Humanistic Photos", "url": "/humanistic/"}, 
+    { "name": "About", "url": "/about/" }
+    ]
+}

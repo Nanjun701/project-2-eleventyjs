@@ -1,0 +1,28 @@
+---
+layout: base.njk
+---
+
+<article class="post">
+  <h1 class="post-title">{{ title }}</h1>
+  <p class="post-meta">
+    {% if date %}{{ date | readableDate }}{% endif %} {% if tags %} · {{ tags |
+    join(', ') }}{% endif %}
+  </p>
+
+  {% if gallery and gallery | length > 0 %}
+  <div class="post-gallery">
+    {% for img in gallery %}
+    <figure class="pg-item">
+      <img src="{{ img | prefixedUrl }}" alt="{{ title }} {{ loop.index }}" />
+    </figure>
+    {% endfor %}
+  </div>
+  {% elif image %}
+  <figure class="post-figure">
+    <img src="{{ image | prefixedUrl }}" alt="{{ title }}" />
+  </figure>
+  {% endif %} {% if excerpt %}
+  <p class="post-excerpt">{{ excerpt }}</p>
+  {% endif %}
+  <div class="post-body">{{ content | safe }}</div>
+</article>

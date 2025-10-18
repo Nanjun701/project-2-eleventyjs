@@ -1,0 +1,10 @@
+nav ul{
+    display: flex;
+    flex-direction: row;
+    text-decoration: none;
+    justify-content: center;
+}
+
+.nav-items{
+    padding: 20px;
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>photo by nanjun</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+    <style>
+      @font-face{
+      font-family: "MyFont";
+      src: url("/assets/font/font.ttf") format("truetype");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav>
+	<ul>
+	
+	  <li><a class="nav-items" href="/">Home</a></li>
+	
+	  <li><a class="nav-items" href="/streetportraits/">Portraits</a></li>
+	
+	  <li><a class="nav-items" href="/humanistic/">Humanistic Photos</a></li>
+	
+	  <li><a class="nav-items" href="/about/">About</a></li>
+	
+	</ul>
+</nav>
+
+    <div class="main-wrap">
+      <main>
+         
+<article class="post">
+  <h1 class="post-title">My First Order</h1>
+  <p class="post-meta">
+    December 8, 2022  · Midtown Bookstore, Fujifilm
+  </p>
+
+  
+  <div class="post-gallery">
+    
+    <figure class="pg-item">
+      <img src="/assets/spposts/1/1.png" alt="My First Order 1" />
+    </figure>
+    
+    <figure class="pg-item">
+      <img src="/assets/spposts/1/2.jpg" alt="My First Order 2" />
+    </figure>
+    
+  </div>
+   
+  <div class="post-body"></div>
+</article>
+      
+      </main>
+    </div>
+
+    <footer>
+  <p class="footer">
+    Copyright © 2025
+  </p>
+</footer>
+
+    <script>
+      (function () {
+        const $ = (s) => document.querySelector(s);
+        const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+        const selLoc = $("#f-location");
+        const selDev = $("#f-device");
+        const selYear = $("#f-year");
+        const btnReset = $("#f-reset");
+        const emptyHint = $("#emptyHint");
+
+        if (!selLoc || !selDev || !selYear) return;
+
+        const apply = () => {
+          const vLoc = selLoc.value;
+          const vDev = selDev.value;
+          const vYear = selYear.value;
+
+          let visibleCount = 0;
+
+          $$(".tile").forEach((el) => {
+            const mLoc = el.dataset.location || "";
+            const mDev = el.dataset.device || "";
+            const mYear = el.dataset.year || "";
+
+            const okLoc = !vLoc || mLoc === vLoc;
+            const okDev = !vDev || mDev === vDev;
+            const okYear = !vYear || mYear === vYear;
+
+            const show = okLoc && okDev && okYear;
+            el.style.display = show ? "" : "none";
+            if (show) visibleCount++;
+          });
+
+          if (emptyHint) emptyHint.style.display = visibleCount ? "none" : "";
+        };
+
+        [selLoc, selDev, selYear].forEach((el) =>
+          el.addEventListener("change", apply),
+        );
+        if (btnReset)
+          btnReset.addEventListener("click", () => {
+            selLoc.value = "";
+            selDev.value = "";
+            selYear.value = "";
+            apply();
+          });
+
+        apply();
+      })();
+    </script>
+  </body>
+</html>
